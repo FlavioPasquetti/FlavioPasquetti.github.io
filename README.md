@@ -43,8 +43,19 @@ privacy_policy_en-US.txt
 Editar o `.txt` e rodar o gerador é o fluxo inteiro:
 
 ```powershell
-powershell -File store\render_privacy_pages.ps1
+powershell -File store\render_privacy_pages.ps1 -DataPublicacao AAAA-MM-DD
 ```
+
+Desde 12/12/2026 a data de "Vigente desde" / "Effective date" entra pelo
+parâmetro, no dia em que as páginas vão ao ar; os `.txt` guardam o marcador. O
+gerador se recusa a escrever página com qualquer marcador entre colchetes que
+sobrar. Para uma prévia, acrescente `-OutDir <outra pasta>`: sem ele, a saída é
+esta pasta, a que se sobe.
+
+Desde a 3.0.0 o site tem também os **Termos de Uso**
+(`multi-timer-terms/` e `multi-timer-terms/pt-BR/`, a partir de
+`store/terms_of_use_en-US.txt` e `store/termos_de_uso_pt-BR.txt`). A política
+aponta para eles, então os dois sobem juntos.
 
 Mexer no HTML direto cria uma segunda fonte da verdade. No dia em que a política
 mudar — e ela muda sempre que uma biblioteca entra, uma permissão sai ou as regras
